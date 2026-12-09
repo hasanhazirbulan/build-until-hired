@@ -1,5 +1,20 @@
-# Build Until Hired
+# Build Until Hired — AI Engineer Edition
 
-A project-based AI engineering portfolio.
+A project-based AI engineering portfolio by Hasan Hazirbulan. Each project answers a concrete engineering question and includes a runnable example, the assumptions behind it, and checks that a reader can reproduce.
 
-- [Day 01 — AI Dataset Inspector](day-01/)
+The opening projects follow a support-ticket classification workflow. Day 01 inspects the quality and distribution of labeled inputs. Day 02 uses that distribution to build a majority-class baseline and shows how evaluation metrics can favor different decisions.
+
+## Project index
+
+| Day | Project | What you can reproduce |
+|---|---|---|
+| 01 | [AI Dataset Inspector](day-01/README.md) | Audit a six-row CSV for missing text, invalid labels, duplicates, and conflicting annotations. |
+| 02 | [Imbalanced Classifier Scorecard](day-02/README.md) | Compare two prediction sets with equal accuracy and different billing recall and macro-F1. |
+
+## Run the notebooks
+
+Use a Python 3 kernel in Jupyter or another notebook editor. Open a project's notebook and run its cells from top to bottom. The first two projects use only the Python standard library. For Day 01, start the notebook with its project folder as the working directory so it can find the included CSV.
+
+## Read the results
+
+The notebooks use synthetic fixtures small enough to verify by hand. The numbers illustrate data-quality and evaluation behavior on those fixtures. Each project's README explains its input, how metrics are counted, and what the checks cover.

@@ -1,14 +1,23 @@
 # Day 01 — AI Dataset Inspector
 
-A Python notebook that audits synthetic support tickets before classifier training. It checks missing text, invalid labels, duplicate rows, conflicting labels, and class distribution.
+Training data can contain missing messages, unsupported labels, and inconsistent annotations. This notebook audits those issues in a small synthetic support-ticket dataset before the data is used for model development.
 
 ## Run locally
 
-Open [main.ipynb](main.ipynb) in Jupyter or a Python notebook editor. Keep [tickets.csv](tickets.csv) in the notebook directory and run all cells in order with a Python 3 kernel. The audit uses only the Python standard library.
+Open [main.ipynb](main.ipynb) with a Python 3 kernel and run all cells in order from this folder. Keep [tickets.csv](tickets.csv) beside the notebook. The audit itself uses only the Python standard library.
 
-## Example result
+## How the audit works
 
-| Metric | Count |
+1. Read the CSV with `csv.DictReader` and require the `text` and `label` columns.
+2. Trim leading and trailing whitespace. A row is valid when its text is present and its label is `billing` or `other`.
+3. Track normalized text and label pairs for duplicates and collect distinct labels per text to detect conflicts.
+4. Report issue counts and class proportions. Proportions use all valid rows, including duplicates. If there are zero valid rows, display `n/a`.
+
+A row can count as both missing text and invalid label. A conflict is counted once per text. If a CSV row is short and a required field is structurally absent, the reader raises an error with the CSV line number.
+
+## Expected result
+
+| Metric | Result |
 |---|---:|
 | Input rows | 6 |
 | Valid rows | 4 |
@@ -18,21 +27,10 @@ Open [main.ipynb](main.ipynb) in Jupyter or a Python notebook editor. Keep [tick
 | Texts with conflicting labels | 1 |
 | Billing / other | 2 / 2 (50% each) |
 
-Class proportions use valid rows and include duplicates. These counts describe the synthetic example dataset.
+## Checks and lessons
 
-## What I learned
+Six checks cover the example report, trimming and overlapping validation issues, header-only input, a missing column, an incomplete row, and a missing file. The implementation separates parsing, auditing, and presentation so that each step can be reasoned about independently.
 
-- How CSV headers and quoted fields affect parsing with `csv.DictReader`.
-- How to use `strip()`, Boolean checks, and membership tests to validate text and labels.
-- How independent validation checks let one row contribute to multiple issue counts.
-- How a set of `(text, label)` pairs tracks duplicates, while a dictionary of label sets exposes conflicting annotations.
-- How the denominator changes class proportions and how to handle zero valid rows.
-- How to test file and schema errors with temporary fixtures and separate parsing, auditing, and reporting.
+This exercise shows how choosing the denominator changes a class distribution and how exact duplicates and conflicting labels require different data structures. Exact normalized matching surfaces obvious data-quality issues. Similar wording and resolution of conflicting annotations are outside the audit's scope.
 
-## Why it matters for AI engineering
-
-Class distribution helps select a baseline and interpret later model metrics. Missing fields and conflicting labels expose records that need review before training. Duplicate counts surface rows that could inflate evaluation scores if related records later cross a train/test boundary. The next project uses this foundation to compare a majority-class baseline with alternatives.
-
-## Verification and scope
-
-Six checks cover the example report, trimming and overlapping validation issues, header-only input, a missing column, an incomplete row, and a missing file. Duplicate and conflict detection use exact normalized text. Similar wording and resolution of conflicting annotations are outside this notebook's scope.
+Continue with [Day 02](../day-02/README.md) to see how class imbalance affects model evaluation.
