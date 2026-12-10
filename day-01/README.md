@@ -33,4 +33,8 @@ Six checks cover the example report, trimming and overlapping validation issues,
 
 This exercise shows how choosing the denominator changes a class distribution and how exact duplicates and conflicting labels require different data structures. Exact normalized matching surfaces obvious data-quality issues. Similar wording and resolution of conflicting annotations are outside the audit's scope.
 
+## What I learned
+
+I learned to separate CSV parsing from validation, track duplicates with a set of text–label pairs, and detect conflicts by grouping labels by text. I also learned why class proportions need an explicit denominator.
+
 Continue with [Day 02](../day-02/README.md) to see how class imbalance affects model evaluation.

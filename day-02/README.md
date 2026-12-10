@@ -32,4 +32,8 @@ The notebook asserts the confusion counts and macro-F1 for each prediction set a
 
 This exercise demonstrates how to build a transparent baseline, compute metrics directly from confusion counts, and pick metrics around the cost of errors. The comparison uses a small synthetic fixture and fixed predictions. A real routing decision would require representative evaluation data and an explicit trade-off between missed tickets and false alerts.
 
+## What I learned
+
+I learned to derive accuracy, precision, recall, and macro-F1 from confusion counts. Comparing the same tickets against a majority baseline showed how equal accuracy can conceal missed billing cases.
+
 See [Day 01](../day-01/README.md) for the preceding dataset audit.
