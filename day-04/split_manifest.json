@@ -1,0 +1,32 @@
+[
+  {
+    "ticket_id": "T001",
+    "conversation_id": "C01",
+    "split": "dev"
+  },
+  {
+    "ticket_id": "T002",
+    "conversation_id": "C02",
+    "split": "train"
+  },
+  {
+    "ticket_id": "T003",
+    "conversation_id": "C01",
+    "split": "dev"
+  },
+  {
+    "ticket_id": "T004",
+    "conversation_id": "C03",
+    "split": "test"
+  },
+  {
+    "ticket_id": "T005",
+    "conversation_id": "C04",
+    "split": "train"
+  },
+  {
+    "ticket_id": "T006",
+    "conversation_id": "C03",
+    "split": "test"
+  }
+]
